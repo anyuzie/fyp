@@ -1,0 +1,315 @@
+@import 'tailwindcss';
+
+:root {
+  /* Brand colors — keep in sync with the other TCC apps */
+  --color-main: #69aa56;
+  --color-main-hover: #5a9448;
+  --color-darker: #213c2d;
+  --color-lighter: #8fd570;
+  --color-subtle: #b9ff9b;
+  --color-bg-light: #f0f7ed;
+
+  /* Component tokens */
+  --header-bg: #ffffff;
+  --header-text: #213c2d;
+  --header-hover: rgba(105, 170, 86, 0.1);
+  --avatar-bg: #69aa56;
+  --footer-bg: #69aa56;
+  --footer-text: #ffffff;
+  --button-bg: #69aa56;
+  --button-text: #ffffff;
+  --button-hover: #5a9448;
+  --icon-bg: #b9ff9b;
+  --icon-color: #213c2d;
+
+  /* State colors */
+  --error: #ef4444;
+  --warning: #f59e0b;
+  --info: #3b82f6;
+  --success: #22c55e;
+
+  /* Neutral */
+  --stroke: #e5e7eb;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+}
+
+/* ── Base ──────────────────────────────────────────────────────────────────── */
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: Inter, sans-serif;
+  background: #ffffff;
+  color: #111827;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Keyframes ─────────────────────────────────────────────────────────────── */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: -200% center;
+  }
+  to {
+    background-position: 200% center;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.07);
+  }
+  80% {
+    transform: scale(0.97);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes blockEnter {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Applied via the FadeIn component — scoped to a wrapper div so it never
+   interferes with MUI hover transitions on the children inside. */
+.fade-in-block {
+  animation: blockEnter 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ── Animation utilities ─────────────────────────────────────────────────── */
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease both;
+}
+.animate-slide-up {
+  animation: slideUp 0.3s ease both;
+}
+.animate-slide-down {
+  animation: slideDown 0.25s ease both;
+}
+.animate-slide-left {
+  animation: slideInLeft 0.3s ease both;
+}
+.animate-slide-right {
+  animation: slideInRight 0.3s ease both;
+}
+.animate-scale-in {
+  animation: scaleIn 0.22s ease both;
+}
+.animate-bounce-in {
+  animation: bounceIn 0.4s ease both;
+}
+.animate-pulse {
+  animation: pulse 1.8s ease-in-out infinite;
+}
+.animate-spin {
+  animation: spin 0.8s linear infinite;
+}
+
+/* Stagger helpers */
+.stagger-1 {
+  animation-delay: 0.05s;
+}
+.stagger-2 {
+  animation-delay: 0.1s;
+}
+.stagger-3 {
+  animation-delay: 0.15s;
+}
+.stagger-4 {
+  animation-delay: 0.2s;
+}
+
+/* ── Global interactive transitions ─────────────────────────────────────── */
+
+a {
+  transition:
+    color 0.15s ease,
+    opacity 0.15s ease;
+}
+
+button,
+[role='button'] {
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+img {
+  transition: opacity 0.2s ease;
+}
+
+/* ── Focus ring ──────────────────────────────────────────────────────────── */
+
+*:focus-visible {
+  outline: 2px solid rgba(105, 170, 86, 0.65);
+  outline-offset: 2px;
+  border-radius: 6px;
+  transition: outline-color 0.15s ease;
+}
+
+/* ── Shimmer loading skeleton ────────────────────────────────────────────── */
+
+.shimmer {
+  background: linear-gradient(90deg, #f3f4f6 25%, #e9eaec 50%, #f3f4f6 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ── Gradient accent bar (used on cards/modals) ──────────────────────────── */
+
+.gradient-accent {
+  height: 5px;
+  background: linear-gradient(
+    90deg,
+    var(--color-main) 0%,
+    rgba(59, 130, 246, 0.85) 60%,
+    rgba(236, 72, 153, 0.85) 100%
+  );
+  background-size: 200% 200%;
+  animation: gradientShift 6s ease infinite;
+}
+
+/* ── Hover lift utility (for plain HTML elements) ──────────────────────── */
+
+.hover-lift {
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* ── Press effect ──────────────────────────────────────────────────────── */
+
+.press:active {
+  transform: scale(0.97);
+}
+
+/* ── Tailwind input focus override ─────────────────────────────────────── */
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+}

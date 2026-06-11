@@ -1,0 +1,14 @@
+{
+  "name": "greener-routes",
+  "private": true,
+  "scripts": {
+    "test:frontend": "npm --prefix tcc test",
+    "test:backend": "npm --prefix server test",
+    "test": "npm run test:frontend && npm run test:backend",
+    
+    "coverage:frontend": "npm --prefix tcc run test:coverage",
+    "coverage:backend": "npm --prefix server run test:coverage",
+    "coverage": "npm run coverage:frontend && npm run coverage:backend && node scripts/coverage-summary.js",
+    "coverage:summary": "node scripts/coverage-summary.js"
+  }
+}

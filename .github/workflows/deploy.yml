@@ -1,0 +1,72 @@
+name: Deploy App
+on:
+  push:
+    branches: [staging]
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  # --- FRONTEND JOB (SST) ---
+  deploy-fe:
+    runs-on: ubuntu-latest
+    environment: greener-routes
+    defaults:
+      run:
+        working-directory: tcc
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v3
+        with:
+          role-to-assume: ${{ secrets.AWS_OIDC_ROLE }}
+          aws-region: ${{ secrets.AWS_REGION }}
+      - run: npm install
+      - name: Deploy Frontend
+        run: npx sst deploy --stage prod
+        env:
+          VPC_ID: ${{ secrets.VPC_ID }}
+          SECURITY_GROUP_ID: ${{ secrets.SECURITY_GROUP_ID }}
+          COGNITO_CLIENT_ID: ${{ secrets.COGNITO_CLIENT_ID }}
+          COGNITO_USER_POOL_ID: ${{ secrets.COGNITO_USER_POOL_ID }}
+          AWS_BACKEND_URL: ${{ secrets.AWS_BACKEND_URL }}
+          NEXT_PUBLIC_API_GATEWAY_URL: ${{ secrets.NEXT_PUBLIC_API_GATEWAY_URL }}
+          ASSET_URL: ${{ secrets.ASSET_URL }}
+          NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: ${{ secrets.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY }}
+
+  # --- BACKEND JOB (EC2 self-hosted runner) ---
+  deploy-be:
+    runs-on: self-hosted
+    environment: greener-routes
+    steps:
+      - name: Deploy to EC2
+        run: |
+          set -e
+
+          NODE_BIN="$HOME/.nvm/versions/node/v20.20.2/bin"
+          export PATH="$NODE_BIN:$PATH"
+
+          node -v
+          npm -v
+          pm2 -v
+
+          cd /home/ubuntu/greener-routes
+          git fetch origin
+          git checkout -- .
+          git checkout "${{ github.ref_name }}"
+          git reset --hard "origin/${{ github.ref_name }}"
+          git log -1 --oneline
+
+          cd /home/ubuntu/greener-routes/server
+          npm install --omit=dev
+
+          pm2 describe index >/dev/null 2>&1 \
+            && pm2 reload index --update-env \
+            || pm2 start npm --name "index" -- start
+
+          pm2 save
+          pm2 status

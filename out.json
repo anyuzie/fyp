@@ -1,0 +1,74 @@
+[
+  {
+    "form_id": 1,
+    "title": "Recycling Habits (May 2026)",
+    "description": "Student recycling habits for May",
+    "status": "open",
+    "min_responses": 10,
+    "created_at": "2026-02-25T07:07:11.270Z",
+    "created_by": 1,
+    "survey_type": "AUTHENTICATED",
+    "tags": ["Recycling", "Audit"],
+    "recipients": ["ADMIRALTY PRIMARY SCHOOL", "AI TONG SCHOOL"]
+  },
+  {
+    "form_id": 2,
+    "title": "Green Singapore: Parents, it's your turn!",
+    "description": "Dear Parents,  \n\nSchool uniforms form a significant part of school-related waste unless they are properly reused, recycled or repurposed. In 2022, Singapore's textile and leather waste amounted to about 254,000 tons, with a recycling rate of only 2%.\n\nYou can contribute to making Singapore a greener place and to reducing the waste of school uniforms!\n\nShare with us your views in this survey about sustainable practices. It will take less than 7 minutes. The survey is run by the social enterprise The Circular Classroom, and was initiated with the support of students from the Singapore Management University (SMU-X Course on Teambuilding and Leadership) starting in 2024.\n\nThe survey is anonymous. We do neither collect personal data nor data about individual schools. Your participation is voluntary. By participating, you will help contribute to a comprehensive Study Report on Green Practices and School Uniforms. A first analysis of the result was prepared for key stakeholders on time for SG Go Green 2024, including the Ministry of Education and the Ministry of Sustainability and Environment of Singapore, and\nwe are continuously updating the data to better understand mindset and green\npractices of Singaporeans.\n\nThank you for supporting this survey. Feel free to share the link with other parents in your network. \n\nBest regards,\n\nThe Circular Classroom Team\n\nwww.circularclassroom.org",
+    "status": "draft",
+    "min_responses": 30,
+    "created_at": "2026-02-25T07:07:11.270Z",
+    "created_by": 1,
+    "survey_type": "AUTHENTICATED",
+    "tags": ["Parents", "Sustainability"],
+    "recipients": ["RIVERSIDE SECONDARY SCHOOL"]
+  },
+  {
+    "form_id": 5,
+    "title": "Water Conservation",
+    "description": "Water saving habits",
+    "status": "closed",
+    "min_responses": 40,
+    "created_at": "2026-02-25T07:07:11.270Z",
+    "created_by": 2,
+    "survey_type": "AUTHENTICATED",
+    "tags": ["Water", "Conservation"],
+    "recipients": []
+  },
+  {
+    "form_id": 6,
+    "title": "Food Waste",
+    "description": "Canteen food waste",
+    "status": "ready",
+    "min_responses": 50,
+    "created_at": "2026-02-25T07:07:11.270Z",
+    "created_by": 1,
+    "survey_type": "AUTHENTICATED",
+    "tags": ["Food", "Canteen"],
+    "recipients": []
+  },
+  {
+    "form_id": 4,
+    "title": "Energy Awareness",
+    "description": "Energy usage awareness",
+    "status": "draft",
+    "min_responses": 30,
+    "created_at": "2026-02-25T07:07:11.270Z",
+    "created_by": 1,
+    "survey_type": "AUTHENTICATED",
+    "tags": ["Energy"],
+    "recipients": []
+  },
+  {
+    "form_id": 7,
+    "title": "Green Singapore: Parents, it's your turn!",
+    "description": "Dear Parents,  \n\nSchool uniforms form a significant part of school-related waste unless they are properly reused, recycled or repurposed. In 2022, Singapore's textile and leather waste amounted to about 254,000 tons, with a recycling rate of only 2%.\n\nYou can contribute to making Singapore a greener place and to reducing the waste of school uniforms!\n\nShare with us your views in this survey about sustainable practices. It will take less than 7 minutes. The survey is run by the social enterprise The Circular Classroom, and was initiated with the support of students from the Singapore Management University (SMU-X Course on Teambuilding and Leadership) starting in 2024.\n\nThe survey is anonymous. We do neither collect personal data nor data about individual schools. Your participation is voluntary. By participating, you will help contribute to a comprehensive Study Report on Green Practices and School Uniforms. A first analysis of the result was prepared for key stakeholders on time for SG Go Green 2024, including the Ministry of Education and the Ministry of Sustainability and Environment of Singapore, and\nwe are continuously updating the data to better understand mindset and green\npractices of Singaporeans.\n\nThank you for supporting this survey. Feel free to share the link with other parents in your network. \n\nBest regards,\n\nThe Circular Classroom Team\n\nwww.circularclassroom.org",
+    "status": "open",
+    "min_responses": 30,
+    "created_at": "2026-02-22T14:36:43.820Z",
+    "created_by": 1,
+    "survey_type": "PUBLIC",
+    "tags": ["Green", "Sustainability", "Survey"],
+    "recipients": []
+  }
+]

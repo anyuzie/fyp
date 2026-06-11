@@ -1,0 +1,359 @@
+.pvtUi {
+  color: #2a3f5f;
+  font-family: Inter, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
+}
+
+/* Base UI components */
+.pvtUi select {
+  user-select: none;
+}
+
+.pvtUi td {
+  padding: 8px;
+  border: 1px solid #f1f5f9;
+}
+
+/* Containers / Drop Zones */
+.pvtAxisContainer,
+.pvtVals {
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  padding: 10px;
+  min-width: 80px;
+  min-height: 45px;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+  height: 100%;
+  /* Ensure drop zone fills the cell */
+}
+
+.pvtAxisContainer:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+/* Column and Row areas */
+.pvtCols {
+  vertical-align: middle;
+  width: auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  min-height: 60px;
+}
+
+.pvtRows {
+  overflow-y: auto;
+  overflow-x: hidden;
+  height: 75vh;
+}
+
+.pvtUnused {
+  vertical-align: top;
+  background: #f1f5f9;
+  width: auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  min-height: 60px;
+  padding-bottom: 5px;
+}
+
+/* Fixed sizing for specific UI cells */
+.pvtRenderers,
+.pvtVals,
+.pvtRows {
+  width: 240px;
+  min-width: 240px;
+  max-width: 240px;
+  vertical-align: top;
+  box-sizing: border-box;
+}
+
+.pvtVals {
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* Output Area - Crucial Fix for Plotly Squashing */
+.pvtOutput {
+  vertical-align: top;
+  width: auto;
+  min-width: 600px;
+  /* Force minimum width for the visualization */
+  background: white;
+}
+
+/* Pivot Table styling */
+table.pvtTable {
+  font-size: 11px;
+  text-align: left;
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
+}
+
+table.pvtTable thead tr th,
+table.pvtTable tbody tr th {
+  background-color: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  padding: 8px;
+  color: #475569;
+}
+
+table.pvtTable tbody tr td {
+  background-color: #fff;
+  border: 1px solid #e2e8f0;
+  padding: 8px;
+  color: #1e293b;
+}
+
+/* Attributes / Pills */
+.pvtAxisContainer li {
+  padding: 4px 6px;
+  list-style-type: none;
+  display: block;
+  /* Ensure full width in vertical lists */
+}
+
+.pvtAxisContainer li span.pvtAttr {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  padding: 6px 12px;
+  max-width: 220px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  color: #334155;
+  font-weight: 500;
+  font-size: 13px;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s,
+    max-width 0.2s;
+  cursor: grab;
+  /* Multi-line truncation (up to 2 lines) */
+  display: -webkit-inline-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  white-space: normal;
+  word-break: break-word;
+  line-height: 1.4;
+  position: relative;
+}
+
+.pvtAxisContainer li span.pvtAttr:active {
+  cursor: grabbing;
+}
+
+.pvtAxisContainer li span.pvtAttr:hover {
+  border-color: #6366f1;
+  background: #f5f3ff;
+  max-width: 450px;
+  /* Wider expansion on hover */
+  -webkit-line-clamp: 20;
+  /* Show up to 20 lines (essentially full text) */
+  line-clamp: 20;
+  z-index: 50;
+  /* Raise slightly but not enough to break hit testing */
+}
+
+.pvtTriangle {
+  margin-left: 6px;
+  color: #94a3b8;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* Drag & Drop Placeholders */
+.pvtPlaceholder {
+  background: #ebf0f8 !important;
+  border: 2px dashed #6366f1 !important;
+  border-radius: 6px;
+  min-height: 40px;
+  margin: 4px 0;
+  visibility: visible !important;
+  opacity: 0.5;
+}
+
+.pvtPlaceholder span {
+  display: none !important;
+}
+
+/* Dropdowns */
+.pvtDropdown {
+  display: inline-block;
+  width: 200px;
+  max-width: 200px;
+  margin-bottom: 8px;
+  vertical-align: top;
+}
+
+.pvtDropdownCurrent {
+  width: 100% !important;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 4px 24px 4px 8px;
+  background: white;
+  font-size: 13px;
+  color: #334155;
+  cursor: pointer;
+  position: relative;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pvtDropdownIcon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+}
+
+.pvtDropdownMenu {
+  background: white;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  margin-top: 4px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.pvtDropdownValue {
+  padding: 10px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.pvtDropdownValue:hover {
+  background: #f1f5f9;
+}
+
+.pvtDropdownActiveValue {
+  background: #f5f3ff;
+  color: #6366f1;
+  font-weight: 600;
+}
+
+/* List Types */
+.pvtHorizList {
+  display: flex !important;
+  flex-wrap: nowrap;
+  gap: 4px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  align-items: center;
+  padding-bottom: 8px;
+  /* Room for scrollbar */
+  width: 100%;
+}
+
+.pvtHorizList li {
+  flex-shrink: 0;
+  margin: 0 !important;
+}
+
+.pvtVertList {
+  display: block !important;
+  height: 70vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.pvtVertList li {
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* Filter Box */
+.pvtFilterBox {
+  z-index: 1000;
+  width: 300px;
+  border: 1px solid #e2e8f0;
+  background-color: #fff;
+  position: absolute;
+  border-radius: 12px;
+  box-shadow:
+    0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  padding: 16px;
+}
+
+.pvtCheckContainer {
+  max-height: 250px;
+  overflow-y: auto;
+  margin-bottom: 20px;
+  border: 1px solid #f1f5f9;
+  border-radius: 8px;
+}
+
+.pvtCheckContainer p {
+  padding: 8px 12px;
+  margin: 0;
+  font-size: 13px;
+  border-bottom: 1px solid #f8fafc;
+}
+
+.pvtCheckContainer p:hover {
+  background: #f1f5f9;
+}
+
+.pvtCheckContainer p.selected {
+  font-weight: 500;
+  color: #6366f1;
+}
+
+/* Sorting Buttons */
+.pvtRowOrder,
+.pvtColOrder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  margin: 0 2px;
+  cursor: pointer;
+  background: white;
+  color: #64748b;
+  transition: all 0.2s;
+}
+
+.pvtRowOrder:hover,
+.pvtColOrder:hover {
+  border-color: #6366f1;
+  color: #6366f1;
+}
+
+/* Modal Helpers */
+.pvtSearch {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+.pvtButton {
+  background: #f1f5f9;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+}
+
+.pvtButton:hover {
+  background: #e2e8f0;
+}
